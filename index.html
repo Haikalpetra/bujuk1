@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOR MY FAVORITE PERSON ZIAA💖</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f8bbd0, #f48fb1, #f06292);
+      background-attachment: fixed;
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .falling-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-particle {
+      position: absolute;
+      color: #fff0f5;
+      font-size: 1.8rem;
+      animation: fall linear infinite;
+      opacity: 0.35;
+      user-select: none;
+      text-shadow: 0 0 12px #ff80ab;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-60px) rotate(0deg); opacity: 0.2; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.8; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 60px 60px 60px 60px;
+      box-shadow: 0 30px 50px rgba(180, 30, 70, 0.3), 0 10px 30px rgba(255, 105, 135, 0.25);
+      padding: 30px 28px 40px;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #4a0024;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      text-shadow: 0 4px 16px rgba(255, 80, 120, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 i {
+      color: #d81b60;
+      font-size: 2.8rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .sub-message {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #880e4f;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 12px 22px;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 10px auto 20px;
+      border: 1px solid #f48fb1;
+      box-shadow: 0 4px 12px rgba(255, 0, 80, 0.08);
+    }
+
+    .sub-message i {
+      margin: 0 6px;
+      color: #c2185b;
+    }
+
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 18px auto 20px;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -8px rgba(180, 40, 80, 0.35);
+      aspect-ratio: 1 / 1;
+      background: #fce4ec;
+      border: 4px solid #fff5f7;
+    }
+
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-color: #f8bbd0;
+    }
+
+    .nav-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 12px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid #ffffff;
+      color: #880e4f;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: 0.25s;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-btn:hover {
+      background: #ff4d6d;
+      color: white;
+      transform: scale(1.08);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.9);
+    }
+
+    .dot-indicators {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 2px solid white;
+      cursor: pointer;
+      transition: 0.3s;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .dot.active {
+      background: #d81b60;
+      border-color: #d81b60;
+      width: 32px;
+      box-shadow: 0 0 20px #ff4d6d;
+    }
+
+    .love-letter {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 24px 22px;
+      border-radius: 50px;
+      margin: 18px 0 12px;
+      border: 1px solid #ffb3c6;
+      box-shadow: 0 8px 18px rgba(200, 60, 100, 0.08);
+    }
+
+    .love-letter p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #3e001d;
+      line-height: 1.8;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .love-letter .signature {
+      font-size: 1.0rem;
+      font-weight: 400;
+      color: #880e4f;
+      margin-top: 8px;
+      opacity: 0.8;
+      letter-spacing: 1px;
+      text-align: right;
+    }
+
+    .love-letter i {
+      color: #d81b60;
+      margin: 0 4px;
+    }
+
+    .action-btn {
+      background: linear-gradient(145deg, #ff4d6d, #d81b60);
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(216, 27, 96, 0.45);
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #ffb3c6;
+      margin: 8px 0 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .action-btn:hover {
+      transform: scale(1.02) translateY(-3px);
+      box-shadow: 0 14px 30px rgba(216, 27, 96, 0.55);
+      background: linear-gradient(145deg, #ff1f4d, #c2185b);
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .action-btn i {
+      font-size: 1.6rem;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: #4a0024;
+      font-weight: 600;
+      opacity: 0.85;
+      letter-spacing: 0.3px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 6px 18px;
+      border-radius: 40px;
+      display: inline-block;
+      border: 1px solid #ffb3c6;
+    }
+
+    .footer-note i {
+      color: #d81b60;
+      margin: 0 4px;
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 20px 16px; }
+      h1 { font-size: 2rem; }
+      .love-letter p { font-size: 1.05rem; }
+      .action-btn { font-size: 1.1rem; padding: 14px 24px; }
+      .nav-btn { width: 38px; height: 38px; font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="falling-hearts" id="heartRain"></div>
+
+  <div class="card">
+
+    <h1>
+      <i class="fas fa-heart"></i> 
+      Sayang... 
+      <i class="fas fa-heart"></i>
+    </h1>
+    <div class="sub-message">
+      <i class="fas fa-hand-holding-heart"></i> 
+      maafin aku ya 
+      <i class="fas fa-kiss-wink-heart"></i>
+    </div>
+
+    <div class="slideshow-container" id="slideshowContainer">
+      <div class="slides" id="slides"></div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="dot-indicators" id="dotContainer"></div>
+    </div>
+
+    <!-- PESAN BUJUKAN YANG LEBIH MANIS DAN PANJANG -->
+    <div class="love-letter">
+      <p>
+        <i class="fas fa-quote-left"></i> 
+        Sayangku yang paling manis, aku tahu hatimu sedang sakit dan aku sangat menyesal 
+        karena telah membuatmu kecewa. Senyummu adalah cahaya yang menerangi hariku, 
+        dan tanpa itu, dunia terasa gelap. Aku janji akan belajar lebih baik, 
+        mendengarkan dengan lebih tulus, dan mencintaimu dengan segenap hati. 
+        Kamu adalah segalanya bagiku, dan aku gak mau kehilangan kamu. 
+        Maafin aku ya, cinta. Aku sayang banget sama kamu, lebih dari kata-kata bisa ungkapkan. 
+        Izinkan aku memperbaiki semuanya dan membuatmu tersenyum lagi. 
+        <i class="fas fa-quote-right"></i>
+      </p>
+      <div class="signature">— dari seseorang yang mencintaimu tanpa batas ❤️</div>
+    </div>
+
+    <button class="action-btn" id="loveButton">
+      <i class="fas fa-heartbeat"></i> Klik aku, maafin aku? 
+    </button>
+
+    <div class="footer-note">
+      <i class="fas fa-music"></i>  backsound otomatis menyala  <i class="fas fa-headphones-alt"></i>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const photoLinks = [
+        "https://files.catbox.moe/xycmfc.jpg",
+        "https://files.catbox.moe/756ir6.jpg",
+        "https://files.catbox.moe/hxowja.jpg",
+        "https://files.catbox.moe/lo6ut1.jpg",
+        "https://files.catbox.moe/rw47z3.jpg"
+      ];
+
+      const slidesContainer = document.getElementById('slides');
+      const dotContainer = document.getElementById('dotContainer');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let currentIndex = 0;
+      let slideInterval;
+
+      function renderSlides() {
+        slidesContainer.innerHTML = '';
+        dotContainer.innerHTML = '';
+
+        photoLinks.forEach((url, index) => {
+          const slideDiv = document.createElement('div');
+          slideDiv.className = 'slide';
+          slideDiv.style.backgroundImage = `url(${url})`;
+          slidesContainer.appendChild(slideDiv);
+
+          const dot = document.createElement('span');
+          dot.className = 'dot' + (index === 0 ? ' active' : '');
+          dot.dataset.index = index;
+          dot.addEventListener('click', function(e) {
+            const idx = parseInt(this.dataset.index);
+            goToSlide(idx);
+            resetAutoSlide();
+          });
+          dotContainer.appendChild(dot);
+        });
+
+        updateSlidePosition();
+      }
+
+      function updateSlidePosition() {
+        const totalSlides = photoLinks.length;
+        if (totalSlides === 0) return;
+        slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        const dots = dotContainer.querySelectorAll('.dot');
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentIndex);
+        });
+      }
+
+      function goToSlide(index) {
+        const total = photoLinks.length;
+        if (index < 0) index = total - 1;
+        if (index >= total) index = 0;
+        currentIndex = index;
+        updateSlidePosition();
+      }
+
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      function startAutoSlide() {
+        if (slideInterval) clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+          nextSlide();
+        }, 4000);
+      }
+
+      function resetAutoSlide() {
+        if (slideInterval) {
+          clearInterval(slideInterval);
+          startAutoSlide();
+        }
+      }
+
+      prevBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        prevSlide();
+        resetAutoSlide();
+      });
+
+      nextBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        nextSlide();
+        resetAutoSlide();
+      });
+
+      let startX = 0;
+      let endX = 0;
+      const container = document.getElementById('slideshowContainer');
+      container.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      }, {passive: true});
+      container.addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 30) {
+          if (diff > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+          resetAutoSlide();
+        }
+      }, {passive: true});
+
+      renderSlides();
+      startAutoSlide();
+
+      function playBackgroundMusic() {
+        const audio = new Audio('https://files.catbox.moe/9q52h4.mp3');
+        audio.loop = true;
+        audio.volume = 0.3;
+
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            document.addEventListener('click', function playOnClick() {
+              audio.play().catch(() => {});
+              document.removeEventListener('click', playOnClick);
+            }, { once: true });
+          });
+        }
+
+        window._bgAudio = audio;
+      }
+
+      playBackgroundMusic();
+
+      document.getElementById('loveButton').addEventListener('click', function() {
+        this.innerHTML = '<i class="fas fa-heart"></i> I love you 💕';
+        setTimeout(() => {
+          this.innerHTML = '<i class="fas fa-heartbeat"></i> Klik aku, maafin aku?';
+        }, 1800);
+
+        if (window._bgAudio && window._bgAudio.paused) {
+          window._bgAudio.play().catch(() => {});
+        }
+      });
+
+      function createHearts() {
+        const container = document.getElementById('heartRain');
+        const heartCount = 30;
+        for (let i = 0; i < heartCount; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'heart-particle';
+          heart.innerHTML = '❤️';
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.animationDuration = (Math.random() * 6 + 8) + 's';
+          heart.style.fontSize = (Math.random() * 1.8 + 1.2) + 'rem';
+          heart.style.animationDelay = (Math.random() * 14) + 's';
+          heart.style.opacity = Math.random() * 0.3 + 0.2;
+          container.appendChild(heart);
+        }
+      }
+      createHearts();
+
+    })();
+  </script>
+</body>
+</html>
